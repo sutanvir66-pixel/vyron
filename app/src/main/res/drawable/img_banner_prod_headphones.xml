@@ -1,0 +1,53 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <!-- Rich rose-magenta audio gradient backdrop -->
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#880E4F" android:offset="0" />
+                <item android:color="#D81B60" android:offset="0.55" />
+                <item android:color="#F472B6" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Ambient soundwave silk ribbon -->
+    <path
+        android:fillAlpha="0.18"
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,255 C140,180 280,310 440,210 C530,155 590,190 640,150 L640,360 L0,360 Z" />
+    <!-- Acoustic ripple circles -->
+    <path
+        android:fillAlpha="0.12"
+        android:fillColor="#FFFFFF"
+        android:pathData="M430,180 m-135,0 a135,135 0 1,0 270,0 a135,135 0 1,0 -270,0" />
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FFFFFF"
+        android:pathData="M430,180 m-92,0 a92,92 0 1,0 184,0 a92,92 0 1,0 -184,0" />
+    <!-- Equalizer bars left -->
+    <path android:fillAlpha="0.32" android:fillColor="#FFFFFF" android:pathData="M62,155 h12 a6,6 0 0 1 6,6 v38 a6,6 0 0 1 -6,6 h-12 a6,6 0 0 1 -6,-6 v-38 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillAlpha="0.45" android:fillColor="#FFFFFF" android:pathData="M90,128 h12 a6,6 0 0 1 6,6 v92 a6,6 0 0 1 -6,6 h-12 a6,6 0 0 1 -6,-6 v-92 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillAlpha="0.55" android:fillColor="#FFFFFF" android:pathData="M118,108 h12 a6,6 0 0 1 6,6 v132 a6,6 0 0 1 -6,6 h-12 a6,6 0 0 1 -6,-6 v-132 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillAlpha="0.40" android:fillColor="#FFFFFF" android:pathData="M146,140 h12 a6,6 0 0 1 6,6 v68 a6,6 0 0 1 -6,6 h-12 a6,6 0 0 1 -6,-6 v-68 a6,6 0 0 1 6,-6 Z" />
+    <!-- Sculpted over-ear headphones emblem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M342,188 C342,126 382,82 430,82 C478,82 518,126 518,188 L502,188 C502,135 470,98 430,98 C390,98 358,135 358,188 Z" />
+    <path
+        android:fillColor="#FCE4EC"
+        android:pathData="M332,178 L364,178 C372,178 378,185 378,194 L378,246 C378,255 372,262 364,262 L332,262 C318,262 308,250 308,236 L308,204 C308,190 318,178 332,178 Z" />
+    <path
+        android:fillColor="#FCE4EC"
+        android:pathData="M496,178 L528,178 C542,178 552,190 552,204 L552,236 C552,250 542,262 528,262 L496,262 C488,262 482,255 482,246 L482,194 C482,185 488,178 496,178 Z" />
+    <path android:fillColor="#F43F8E" android:pathData="M332,194 L356,194 L356,246 L332,246 C325,246 320,240 320,233 L320,207 C320,200 325,194 332,194 Z" />
+    <path android:fillColor="#F43F8E" android:pathData="M504,194 L528,194 C535,194 540,200 540,207 L540,233 C540,240 535,246 528,246 L504,246 Z" />
+</vector>

@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <!-- Luxury burgundy-plum gradient -->
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#4A042E" android:offset="0" />
+                <item android:color="#9D174D" android:offset="0.55" />
+                <item android:color="#EC4899" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Urban commuter skyline silhouettes -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,360 L0,235 L45,235 L45,195 L98,195 L98,255 L145,255 L145,165 L210,165 L210,242 L265,242 L265,212 L330,212 L330,360 Z" />
+    <!-- Spotlight glow behind backpack -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FCE7F3"
+        android:pathData="M446,180 m-126,0 a126,126 0 1,0 252,0 a126,126 0 1,0 -252,0" />
+    <!-- Top handle -->
+    <path
+        android:pathData="M416,100 C416,74 476,74 476,100"
+        android:strokeColor="#FDE68A"
+        android:strokeLineCap="round"
+        android:strokeWidth="12" />
+    <!-- Main commuter backpack body -->
+    <path
+        android:fillColor="#FDF2F8"
+        android:pathData="M372,102 L520,102 C540,102 554,118 554,138 L554,264 C554,280 540,292 524,292 L368,292 C352,292 338,280 338,264 L338,138 C338,118 352,102 372,102 Z" />
+    <!-- Front minimalist zip pocket -->
+    <path
+        android:fillColor="#F9A8D4"
+        android:pathData="M366,186 L526,186 C534,186 540,192 540,200 L540,264 C540,272 534,278 526,278 L366,278 C358,278 352,272 352,264 L352,200 C352,192 358,186 366,186 Z" />
+    <!-- Gold zipper line & leather badge -->
+    <path
+        android:pathData="M372,188 L520,188"
+        android:strokeColor="#831843"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:fillColor="#831843"
+        android:pathData="M424,132 L468,132 C472,132 476,136 476,140 L476,154 C476,158 472,162 468,162 L424,162 C420,162 416,158 416,154 L416,140 C416,136 420,132 424,132 Z" />
+</vector>

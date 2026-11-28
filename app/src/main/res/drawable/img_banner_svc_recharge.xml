@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#880E4F" android:offset="0" />
+                <item android:color="#D81B60" android:offset="0.55" />
+                <item android:color="#F472B6" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M0,260 C170,190 360,320 640,210 L640,360 L0,360 Z" />
+    <path android:fillAlpha="0.14" android:fillColor="#FFFFFF" android:pathData="M450,180 m-140,0 a140,140 0 1,0 280,0 a140,140 0 1,0 -280,0" />
+    <!-- Telecom signal bars left -->
+    <path android:fillAlpha="0.38" android:fillColor="#FFFFFF" android:pathData="M68,204 h16 v48 h-16 Z" />
+    <path android:fillAlpha="0.50" android:fillColor="#FFFFFF" android:pathData="M98,174 h16 v78 h-16 Z" />
+    <path android:fillAlpha="0.62" android:fillColor="#FFFFFF" android:pathData="M128,144 h16 v108 h-16 Z" />
+    <path android:fillAlpha="0.78" android:fillColor="#FDE047" android:pathData="M158,114 h16 v138 h-16 Z" />
+    <!-- SIM & smartphone fast top-up graphic -->
+    <path android:fillColor="#FFFFFF" android:pathData="M392,64 L508,64 C520,64 530,74 530,86 L530,274 C530,286 520,296 508,296 L392,296 C380,296 370,286 370,274 L370,86 C370,74 380,64 392,64 Z" />
+    <path android:fillColor="#FCE4EC" android:pathData="M386,88 L514,88 L514,264 L386,264 Z" />
+    <path android:fillColor="#D81B60" android:pathData="M450,176 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0" />
+    <path android:fillColor="#FFD54F" android:pathData="M458,144 L430,180 L446,180 L440,208 L470,172 L454,172 Z" />
+</vector>

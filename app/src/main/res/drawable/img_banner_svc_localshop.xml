@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#831843" android:offset="0" />
+                <item android:color="#DB2777" android:offset="0.55" />
+                <item android:color="#F472B6" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M0,256 C180,194 370,305 640,210 L640,360 L0,360 Z" />
+    <!-- Shopping bag icon accent left -->
+    <path android:fillAlpha="0.28" android:fillColor="#FFFFFF" android:pathData="M112,184 m-62,0 a62,62 0 1,0 124,0 a62,62 0 1,0 -124,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M82,158 L142,158 L150,224 L74,224 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M98,158 C98,142 126,142 126,158 L120,158 C120,148 104,148 104,158 Z" />
+    <!-- Neighborhood Boutique Storefront right -->
+    <path android:fillColor="#FFFFFF" android:pathData="M312,146 L544,146 L544,296 C544,304 538,310 530,310 L326,310 C318,310 312,304 312,296 Z" />
+    <path android:fillColor="#FDF2F8" android:pathData="M296,74 L560,74 L578,130 C578,144 562,154 548,154 C534,154 522,144 522,130 C522,144 508,154 494,154 C480,154 468,144 468,130 C468,144 454,154 440,154 C426,154 414,144 414,130 C414,144 400,154 386,154 C372,154 360,144 360,130 C360,144 346,154 332,154 C318,154 296,144 296,130 Z" />
+    <path android:fillColor="#9D174D" android:pathData="M296,74 L350,74 L350,130 C350,144 334,154 320,154 C306,154 296,144 296,130 Z" />
+    <path android:fillColor="#9D174D" android:pathData="M402,74 L456,74 L456,130 C456,144 442,154 428,154 C414,154 402,144 402,130 Z" />
+    <path android:fillColor="#9D174D" android:pathData="M508,74 L560,74 L578,130 C578,144 562,154 548,154 C534,154 518,144 518,130 Z" />
+    <path android:fillColor="#FBCFE8" android:pathData="M342,184 L418,184 L418,248 L342,248 Z" />
+    <path android:fillColor="#9D174D" android:pathData="M448,184 L512,184 L512,310 L448,310 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M462,240 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

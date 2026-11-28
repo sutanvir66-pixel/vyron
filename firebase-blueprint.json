@@ -1,0 +1,422 @@
+{
+  "entities": {
+    "VyronUser": {
+      "title": "VyronUser",
+      "description": "Authenticated VYRON user profile, membership status, and locked referral attribution.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "maskedPhone": { "type": "string" },
+        "phoneConsentToReferrer": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["USER", "ADMIN", "SUPER_ADMIN"] },
+        "membershipStatus": { "type": "string", "enum": ["NONE", "PENDING", "ACTIVE", "EXPIRED", "CANCELLED", "SUSPENDED"] },
+        "membershipExpiryMillis": { "type": "integer" },
+        "referralCode": { "type": "string" },
+        "referredByUid": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "referralAttributionLocked": { "type": "boolean" },
+        "hasCompletedReferralTx": { "type": "boolean" },
+        "fraudFlagged": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "bn"] },
+        "preferredTheme": { "type": "string", "enum": ["system", "light", "dark"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "name", "email", "phone", "maskedPhone", "phoneConsentToReferrer", "role", "membershipStatus", "membershipExpiryMillis", "referralCode", "referredByUid", "referredByCode", "referralAttributionLocked", "hasCompletedReferralTx", "fraudFlagged", "suspended", "preferredLanguage", "preferredTheme", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Role-based admin authorization record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "SUPER_ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Unique uppercase referral code mapped to a business member.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "SUSPENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "status", "createdAt"]
+    },
+    "ReferralAttribution": {
+      "title": "ReferralAttribution",
+      "description": "Permanent referral attribution linking referred customer or business member to referrer.",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUid": { "type": "string" },
+        "referredName": { "type": "string" },
+        "maskedPhone": { "type": "string" },
+        "consentedPhone": { "type": "string" },
+        "phoneShared": { "type": "boolean" },
+        "referralCode": { "type": "string" },
+        "referralType": { "type": "string", "enum": ["CUSTOMER", "BUSINESS_MEMBER"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "UNDER_REVIEW", "SUSPENDED"] },
+        "completedEligibleTxCount": { "type": "integer" },
+        "totalEligibleAmountPaisa": { "type": "integer" },
+        "totalCommissionGeneratedPaisa": { "type": "integer" },
+        "fraudReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUid", "referredName", "maskedPhone", "consentedPhone", "phoneShared", "referralCode", "referralType", "status", "completedEligibleTxCount", "totalEligibleAmountPaisa", "totalCommissionGeneratedPaisa", "fraudReason", "createdAt", "updatedAt"]
+    },
+    "MembershipPayment": {
+      "title": "MembershipPayment",
+      "description": "Submitted membership payment pending backend/admin verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "durationDays": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "transactionRef": { "type": "string" },
+        "payerAccount": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "VERIFIED", "REJECTED"] },
+        "referrerUid": { "type": "string" },
+        "verifiedByAdminUid": { "type": "string" },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "amountPaisa", "durationDays", "paymentMethod", "transactionRef", "payerAccount", "status", "referrerUid", "verifiedByAdminUid", "rejectionReason", "createdAt", "updatedAt"]
+    },
+    "ServiceTransaction": {
+      "title": "ServiceTransaction",
+      "description": "Order or service purchase eligible for commission and cashback once verified completed.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string" },
+        "customerName": { "type": "string" },
+        "serviceCategory": { "type": "string", "enum": ["MOBILE_RECHARGE", "INTERNET_PACK", "DIGITAL_SERVICE", "ECOMMERCE", "RESTAURANT", "OTHER"] },
+        "itemTitle": { "type": "string" },
+        "subtotalPaisa": { "type": "integer" },
+        "shippingPaisa": { "type": "integer" },
+        "taxPaisa": { "type": "integer" },
+        "discountPaisa": { "type": "integer" },
+        "transactionAmountPaisa": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "FAILED", "REFUNDED"] },
+        "transactionStatus": { "type": "string", "enum": ["PENDING", "COMPLETED", "CANCELLED", "REFUNDED"] },
+        "commissionProcessed": { "type": "boolean" },
+        "cashbackProcessed": { "type": "boolean" },
+        "referrerUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerUid", "customerName", "serviceCategory", "itemTitle", "subtotalPaisa", "shippingPaisa", "taxPaisa", "discountPaisa", "transactionAmountPaisa", "paymentMethod", "paymentStatus", "transactionStatus", "commissionProcessed", "cashbackProcessed", "referrerUid", "createdAt", "updatedAt"]
+    },
+    "CommissionRecord": {
+      "title": "CommissionRecord",
+      "description": "Integer-paisa referral commission generated by verified backend/admin processing.",
+      "type": "object",
+      "properties": {
+        "referrerUid": { "type": "string" },
+        "referredUid": { "type": "string" },
+        "referredName": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "referralId": { "type": "string" },
+        "commissionType": { "type": "string", "enum": ["CUSTOMER_SERVICE", "BUSINESS_MEMBERSHIP"] },
+        "serviceCategory": { "type": "string" },
+        "eligibleAmountPaisa": { "type": "integer" },
+        "commissionRateBps": { "type": "integer" },
+        "commissionAmountPaisa": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "AVAILABLE", "WITHDRAWN", "REVERSED", "REJECTED", "UNDER_REVIEW"] },
+        "fraudReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referrerUid", "referredUid", "referredName", "transactionId", "referralId", "commissionType", "serviceCategory", "eligibleAmountPaisa", "commissionRateBps", "commissionAmountPaisa", "status", "fraudReason", "createdAt", "updatedAt"]
+    },
+    "CashbackRecord": {
+      "title": "CashbackRecord",
+      "description": "Separate customer/member cashback record generated on completed eligible transactions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "serviceCategory": { "type": "string" },
+        "userTier": { "type": "string", "enum": ["CUSTOMER", "BUSINESS_MEMBER"] },
+        "eligibleAmountPaisa": { "type": "integer" },
+        "cashbackRateBps": { "type": "integer" },
+        "cashbackAmountPaisa": { "type": "integer" },
+        "status": { "type": "string", "enum": ["CREDITED", "USED", "REVERSED", "EXPIRED"] },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "transactionId", "serviceCategory", "userTier", "eligibleAmountPaisa", "cashbackRateBps", "cashbackAmountPaisa", "status", "expiresAtMillis", "createdAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Read-only client wallet balances updated atomically by backend/admin ledger operations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "availableBalancePaisa": { "type": "integer" },
+        "pendingBalancePaisa": { "type": "integer" },
+        "reservedWithdrawalPaisa": { "type": "integer" },
+        "totalEarnedPaisa": { "type": "integer" },
+        "totalWithdrawnPaisa": { "type": "integer" },
+        "cashbackBalancePaisa": { "type": "integer" },
+        "totalCashbackEarnedPaisa": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "availableBalancePaisa", "pendingBalancePaisa", "reservedWithdrawalPaisa", "totalEarnedPaisa", "totalWithdrawnPaisa", "cashbackBalancePaisa", "totalCashbackEarnedPaisa", "updatedAt"]
+    },
+    "WalletLedgerEntry": {
+      "title": "WalletLedgerEntry",
+      "description": "Immutable financial ledger record for every wallet credit, reserve, payout, or reversal.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "commissionId": { "type": "string" },
+        "withdrawalId": { "type": "string" },
+        "entryType": { "type": "string" },
+        "walletBucket": { "type": "string", "enum": ["COMMISSION", "CASHBACK"] },
+        "amountPaisa": { "type": "integer" },
+        "note": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "transactionId", "commissionId", "withdrawalId", "entryType", "walletBucket", "amountPaisa", "note", "actorUid", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Commission withdrawal request validated against available balance and minimum limit.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userName": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentMethod": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "accountHolderName": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSING", "APPROVED", "PAID", "REJECTED"] },
+        "adminUid": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "processedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "userName", "amountPaisa", "paymentMethod", "accountNumber", "accountHolderName", "status", "adminUid", "adminNote", "requestedAt", "updatedAt"]
+    },
+    "WalletDeposit": {
+      "title": "WalletDeposit",
+      "description": "User-submitted wallet deposit request pending admin verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "userName": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "Bank Transfer"] },
+        "transactionRef": { "type": "string" },
+        "payerAccount": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "VERIFIED", "REJECTED"] },
+        "adminUid": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "processedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "userName", "amountPaisa", "paymentMethod", "transactionRef", "payerAccount", "status", "adminUid", "adminNote", "createdAt", "updatedAt"]
+    },
+    "ReferralSettings": {
+      "title": "ReferralSettings",
+      "description": "Super Admin configurable referral, membership, commission, cashback, withdrawal, and fraud settings.",
+      "type": "object",
+      "properties": {
+        "referralEnabled": { "type": "boolean" },
+        "customerReferralEnabled": { "type": "boolean" },
+        "businessReferralEnabled": { "type": "boolean" },
+        "membershipPricePaisa": { "type": "integer" },
+        "membershipDurationDays": { "type": "integer" },
+        "membershipBenefits": { "type": "array" },
+        "referralBaseUrl": { "type": "string" },
+        "membershipCommissionBps": { "type": "integer" },
+        "serviceCommissionRatesBps": { "type": "object" },
+        "customerCashbackRatesBps": { "type": "object" },
+        "memberCashbackRatesBps": { "type": "object" },
+        "cashbackMinTxPaisa": { "type": "integer" },
+        "cashbackMaxPerTxPaisa": { "type": "integer" },
+        "cashbackExpiryDays": { "type": "integer" },
+        "minimumWithdrawalPaisa": { "type": "integer" },
+        "maxWithdrawalPerDayPaisa": { "type": "integer" },
+        "commissionApprovalHours": { "type": "integer" },
+        "includeShippingInCommission": { "type": "boolean" },
+        "includeTaxInCommission": { "type": "boolean" },
+        "deductDiscountInCommission": { "type": "boolean" },
+        "enabledWithdrawalMethods": { "type": "array" },
+        "fraudMaxDailyTxPerPair": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referralEnabled", "customerReferralEnabled", "businessReferralEnabled", "membershipPricePaisa", "membershipDurationDays", "membershipBenefits", "referralBaseUrl", "membershipCommissionBps", "serviceCommissionRatesBps", "customerCashbackRatesBps", "memberCashbackRatesBps", "cashbackMinTxPaisa", "cashbackMaxPerTxPaisa", "cashbackExpiryDays", "minimumWithdrawalPaisa", "maxWithdrawalPerDayPaisa", "commissionApprovalHours", "includeShippingInCommission", "includeTaxInCommission", "deductDiscountInCommission", "enabledWithdrawalMethods", "fraudMaxDailyTxPerPair", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User-scoped notification for referral, membership, commission, cashback, and withdrawal events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin action audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "reason", "amountPaisa", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Live customer support chat message.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "message": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["USER", "SUPPORT"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "message", "senderRole", "createdAt"]
+    },
+    "PublicCatalog": {
+      "title": "PublicCatalog",
+      "description": "Non-PII public service access configuration readable without authentication.",
+      "type": "object",
+      "properties": {
+        "accessRules": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accessRules", "updatedAt"]
+    },
+    "BrandConfig": {
+      "title": "BrandConfig",
+      "description": "Dynamic VYRON official brand logo, display name, and tagline.",
+      "type": "object",
+      "properties": {
+        "logoUrl": { "type": "string" },
+        "brandName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logoUrl", "brandName", "tagline", "updatedAt"]
+    },
+    "HeroBannerConfig": {
+      "title": "HeroBannerConfig",
+      "description": "Homepage hero banner image, headline copy, CTA label, and visibility toggle.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "buttonText": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isVisible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "buttonText", "imageUrl", "isVisible", "updatedAt"]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Online Shop product with multi-image gallery, price, stock, and rating.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "shopCategory": { "type": "string" },
+        "pricePaisa": { "type": "integer" },
+        "shippingPaisa": { "type": "integer" },
+        "rating": { "type": "number" },
+        "stockCount": { "type": "integer" },
+        "imageUrls": { "type": "array" },
+        "bannerUrl": { "type": "string" },
+        "tintHex": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "notePlaceholder": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "description", "shopCategory", "pricePaisa", "shippingPaisa", "rating", "stockCount", "imageUrls", "tintHex", "iconKey", "notePlaceholder", "active", "sortOrder", "updatedAt"]
+    },
+    "CatalogService": {
+      "title": "CatalogService",
+      "description": "Platform service tile with icon/image URL, banner URL, Bangla/English copy, category, and access level.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "banglaTitle": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "serviceCategory": { "type": "string" },
+        "pricePaisa": { "type": "integer" },
+        "shippingPaisa": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "tintHex": { "type": "string" },
+        "notePlaceholder": { "type": "string" },
+        "accessLevel": { "type": "string", "enum": ["PUBLIC", "ACCOUNT_REQUIRED"] },
+        "popular": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "banglaTitle", "subtitle", "description", "serviceCategory", "pricePaisa", "shippingPaisa", "imageUrl", "iconKey", "tintHex", "notePlaceholder", "accessLevel", "popular", "active", "sortOrder", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/VyronUser" }, "description": "User profiles and locked referral attribution" },
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin role directory" },
+    "/referralCodes/{code}": { "schema": { "$ref": "#/entities/ReferralCode" }, "description": "Unique uppercase referral code registry" },
+    "/referrals/{referralId}": { "schema": { "$ref": "#/entities/ReferralAttribution" }, "description": "Referral attribution records keyed by referred UID" },
+    "/membershipPayments/{paymentId}": { "schema": { "$ref": "#/entities/MembershipPayment" }, "description": "Membership payment requests pending verification" },
+    "/transactions/{transactionId}": { "schema": { "$ref": "#/entities/ServiceTransaction" }, "description": "Service and order transactions" },
+    "/commissions/{commissionId}": { "schema": { "$ref": "#/entities/CommissionRecord" }, "description": "Commission ledger entries" },
+    "/cashbacks/{cashbackId}": { "schema": { "$ref": "#/entities/CashbackRecord" }, "description": "Cashback reward entries" },
+    "/wallets/{userId}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "Commission and cashback wallet balances" },
+    "/walletLedger/{ledgerId}": { "schema": { "$ref": "#/entities/WalletLedgerEntry" }, "description": "Immutable wallet transaction ledger" },
+    "/withdrawals/{withdrawalId}": { "schema": { "$ref": "#/entities/WithdrawalRequest" }, "description": "Withdrawal requests and approval statuses" },
+    "/walletDeposits/{depositId}": { "schema": { "$ref": "#/entities/WalletDeposit" }, "description": "Wallet fund deposit requests and verification statuses" },
+    "/adminSettings/{settingId}": { "schema": { "$ref": "#/entities/ReferralSettings" }, "description": "Configurable platform referral and commission rules" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/AppNotification" }, "description": "User notification inbox" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable admin audit log" },
+    "/supportTickets/{ticketId}": { "schema": { "$ref": "#/entities/SupportTicket" }, "description": "Live customer support messages" },
+    "/publicCatalog/{catalogId}": { "schema": { "$ref": "#/entities/PublicCatalog" }, "description": "Public service access, branding, and hero banner configuration readable by guests" },
+    "/catalogProducts/{productId}": { "schema": { "$ref": "#/entities/CatalogProduct" }, "description": "Dynamic Online Shop product catalog readable by everyone" },
+    "/catalogServices/{serviceId}": { "schema": { "$ref": "#/entities/CatalogService" }, "description": "Dynamic VYRON platform service catalog readable by everyone" }
+  }
+}

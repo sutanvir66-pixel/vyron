@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#065F46" android:offset="0" />
+                <item android:color="#10B981" android:offset="0.55" />
+                <item android:color="#6EE7B7" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M0,256 C160,180 390,305 640,210 L640,360 L0,360 Z" />
+    <!-- Utility icons constellation left (Power, Water, Gas/Flame) -->
+    <path android:fillAlpha="0.22" android:fillColor="#FFFFFF" android:pathData="M114,180 m-64,0 a64,64 0 1,0 128,0 a64,64 0 1,0 -128,0" />
+    <path android:fillColor="#FDE047" android:pathData="M122,134 L94,174 L112,174 L104,210 L138,166 L118,166 Z" />
+    <path android:fillColor="#E0F2FE" android:pathData="M196,118 C196,118 220,148 220,164 C220,178 209,188 196,188 C183,188 172,178 172,164 C172,148 196,118 196,118 Z" />
+    <!-- Digital bill receipt card right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M366,64 L526,64 C534,64 540,70 540,78 L540,296 L516,282 L492,296 L468,282 L444,296 L420,282 L396,296 L372,282 L352,296 L352,78 C352,70 358,64 366,64 Z" />
+    <path android:fillColor="#A7F3D0" android:pathData="M380,104 L512,104 a6,6 0 0 1 0,12 L380,116 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M380,136 L490,136 a6,6 0 0 1 0,12 L380,148 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M380,168 L466,168 a6,6 0 0 1 0,12 L380,180 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillColor="#059669" android:pathData="M484,228 m-28,0 a28,28 0 1,0 56,0 a28,28 0 1,0 -56,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M470,228 L480,238 L500,218 L505,223 L480,248 L465,233 Z" />
+</vector>

@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Violet-indigo career & training backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#5B21B6" android:offset="0" />
+                <item android:color="#A78BFA" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M120,124 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0" />
+    <!-- Executive briefcase handle & body -->
+    <path android:fillColor="#EDE9FE" android:pathData="M94,54 L146,54 C152,54 156,58 156,64 L156,82 L144,82 L144,66 L96,66 L96,82 L84,82 L84,64 C84,58 88,54 94,54 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M48,80 L192,80 C200,80 206,86 206,94 L206,178 C206,186 200,192 192,192 L48,192 C40,192 34,186 34,178 L34,94 C34,86 40,80 48,80 Z" />
+    <!-- Upper flap fold -->
+    <path android:fillColor="#DDD6FE" android:pathData="M34,94 C34,86 40,80 48,80 L192,80 C200,80 206,86 206,94 L206,124 C168,140 72,140 34,124 Z" />
+    <!-- Gold center clasp -->
+    <path android:fillColor="#F59E0B" android:pathData="M108,118 L132,118 C135,118 138,121 138,124 L138,142 C138,145 135,148 132,148 L108,148 C105,148 102,145 102,142 L102,124 C102,121 105,118 108,118 Z" />
+    <!-- Verified growth star badge top-right -->
+    <path android:fillColor="#FDE047" android:pathData="M188,52 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path android:fillColor="#5B21B6" android:pathData="M188,40 L191,48 L199,48 L193,53 L195,61 L188,56 L181,61 L183,53 L177,48 L185,48 Z" />
+</vector>

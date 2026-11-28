@@ -1,0 +1,59 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <!-- Electric cobalt AMOLED gradient -->
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#0F172A" android:offset="0" />
+                <item android:color="#1D4ED8" android:offset="0.55" />
+                <item android:color="#38BDF8" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Flowing telemetry horizon -->
+    <path
+        android:fillAlpha="0.14"
+        android:fillColor="#38BDF8"
+        android:pathData="M0,260 C160,210 320,300 480,220 C560,185 610,205 640,185 L640,360 L0,360 Z" />
+    <!-- Heartbeat pulse trace -->
+    <path
+        android:pathData="M48,186 L120,186 L142,144 L168,224 L194,162 L212,186 L284,186"
+        android:strokeAlpha="0.75"
+        android:strokeColor="#67E8F9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="7" />
+    <!-- Glowing halo around watch -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#67E8F9"
+        android:pathData="M445,180 m-124,0 a124,124 0 1,0 248,0 a124,124 0 1,0 -248,0" />
+    <!-- Smartwatch straps & AMOLED dial -->
+    <path android:fillColor="#1E293B" android:pathData="M405,64 L485,64 L495,112 L395,112 Z" />
+    <path android:fillColor="#1E293B" android:pathData="M395,248 L495,248 L485,296 L405,296 Z" />
+    <path android:fillColor="#E2E8F0" android:pathData="M388,106 L502,106 C514,106 524,116 524,128 L524,232 C524,244 514,254 502,254 L388,254 C376,254 366,244 366,232 L366,128 C366,116 376,106 388,106 Z" />
+    <path android:fillColor="#020617" android:pathData="M396,116 L494,116 C504,116 512,124 512,134 L512,226 C512,236 504,244 494,244 L396,244 C386,244 378,236 378,226 L378,134 C378,124 386,116 396,116 Z" />
+    <!-- Glowing fitness rings inside screen -->
+    <path
+        android:pathData="M445,142 A38,38 0 1 1 412,199"
+        android:strokeColor="#EC4899"
+        android:strokeLineCap="round"
+        android:strokeWidth="10" />
+    <path
+        android:pathData="M445,156 A24,24 0 1 1 424,191"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeWidth="9" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M445,180 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+</vector>

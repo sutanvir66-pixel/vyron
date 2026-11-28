@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#064E3B" android:offset="0" />
+                <item android:color="#15803D" android:offset="0.55" />
+                <item android:color="#4ADE80" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M0,264 C190,210 380,295 640,220 L640,360 L0,360 Z" />
+    <!-- Crescent moon & stars constellation -->
+    <path android:fillColor="#FDE047" android:pathData="M142,74 C112,78 90,104 94,134 C98,162 124,182 154,180 C130,172 116,150 116,124 C116,102 126,84 142,74 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M170,96 L176,110 L190,110 L179,118 L183,132 L170,124 L157,132 L161,118 L150,110 L164,110 Z" />
+    <path android:fillAlpha="0.60" android:fillColor="#FEF08A" android:pathData="M230,64 L234,74 L244,74 L236,80 L239,90 L230,84 L221,90 L224,80 L216,74 L226,74 Z" />
+    <!-- Grand mosque architecture right -->
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M430,176 m-126,0 a126,126 0 1,0 252,0 a126,126 0 1,0 -252,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M430,96 C384,124 366,162 366,194 L494,194 C494,162 476,124 430,96 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M427,72 L433,72 L433,98 L427,98 Z" />
+    <path android:fillColor="#ECFDF5" android:pathData="M332,194 L528,194 L528,296 L332,296 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M316,144 L340,144 L340,296 L316,296 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M520,144 L544,144 L544,296 L520,296 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M328,114 L344,144 L312,144 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M532,114 L548,144 L516,144 Z" />
+    <path android:fillColor="#15803D" android:pathData="M402,296 L402,238 C402,218 458,218 458,238 L458,296 Z" />
+</vector>

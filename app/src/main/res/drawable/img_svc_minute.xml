@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Energetic coral-crimson voice backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#B91C1C" android:offset="0" />
+                <item android:color="#FB7185" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Concentric talktime rings -->
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M120,120 m-80,0 a80,80 0 1,0 160,0 a80,80 0 1,0 -160,0" />
+    <path android:fillAlpha="0.22" android:fillColor="#FFFFFF" android:pathData="M120,120 m-54,0 a54,54 0 1,0 108,0 a54,54 0 1,0 -108,0" />
+    <!-- Glossy phone handset -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M74,64 L96,56 C100,55 104,57 106,61 L114,82 C115,86 114,90 110,92 L99,99 C105,113 117,125 131,131 L138,120 C140,116 144,115 148,116 L169,124 C173,126 175,130 174,134 L166,156 C164,162 158,166 151,166 C103,164 66,127 64,79 C64,72 68,66 74,64 Z" />
+    <!-- Incoming voice waves top-right -->
+    <path android:fillColor="#FDE047" android:pathData="M136,78 C151,78 162,89 162,104 L152,104 C152,95 145,88 136,88 Z" />
+    <path android:fillColor="#FFF1F2" android:pathData="M136,58 C162,58 182,78 182,104 L172,104 C172,84 156,68 136,68 Z" />
+    <path android:fillAlpha="0.65" android:fillColor="#FFFFFF" android:pathData="M136,40 C172,40 200,68 200,104 L190,104 C190,74 166,50 136,50 Z" />
+</vector>

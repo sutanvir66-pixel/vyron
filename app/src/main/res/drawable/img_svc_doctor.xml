@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Clinical teal-aqua telemedicine backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#0F766E" android:offset="0" />
+                <item android:color="#2DD4BF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M120,120 m-82,0 a82,82 0 1,0 164,0 a82,82 0 1,0 -164,0" />
+    <!-- Doctor medical kit / card -->
+    <path android:fillColor="#CCFBF1" android:pathData="M96,52 L144,52 C150,52 154,56 154,62 L154,76 L142,76 L142,64 L98,64 L98,76 L86,76 L86,62 C86,56 90,52 96,52 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M48,74 L192,74 C200,74 206,80 206,88 L206,182 C206,190 200,196 192,196 L48,196 C40,196 34,190 34,182 L34,88 C34,80 40,74 48,74 Z" />
+    <!-- Bright medical cross -->
+    <path android:fillColor="#0D9488" android:pathData="M108,100 L132,100 L132,170 L108,170 Z" />
+    <path android:fillColor="#0D9488" android:pathData="M85,123 L155,123 L155,147 L85,147 Z" />
+    <!-- 24/7 live pulse dot top-right -->
+    <path android:fillColor="#F43F5E" android:pathData="M180,96 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M180,96 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>

@@ -1,0 +1,790 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        ('email_verified' in request.auth.token &&
+         'email' in request.auth.token &&
+         request.auth.token.email_verified == true &&
+         request.auth.token.email == 'sutanvir66@gmail.com') ||
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'SUPER_ADMIN')
+      );
+    }
+
+    function isAdmin() {
+      return isSuperAdmin() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function validActiveReferralCode(code, expectedReferrerUid) {
+      return code is string &&
+             code.size() >= 4 &&
+             code.size() <= 20 &&
+             exists(/databases/$(database)/documents/referralCodes/$(code)) &&
+             get(/databases/$(database)/documents/referralCodes/$(code)).data.ownerUid == expectedReferrerUid &&
+             get(/databases/$(database)/documents/referralCodes/$(code)).data.status == 'ACTIVE';
+    }
+
+    // --- ENTITY VALIDATORS ---
+    function isValidUser(data, userId) {
+      return data.keys().hasAll([
+               'uid', 'name', 'email', 'phone', 'maskedPhone', 'phoneConsentToReferrer',
+               'role', 'membershipStatus', 'membershipExpiryMillis', 'referralCode',
+               'referredByUid', 'referredByCode', 'referralAttributionLocked',
+               'hasCompletedReferralTx', 'fraudFlagged', 'suspended',
+               'preferredLanguage', 'preferredTheme', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'name', 'email', 'phone', 'maskedPhone', 'phoneConsentToReferrer',
+               'role', 'membershipStatus', 'membershipExpiryMillis', 'referralCode',
+               'referredByUid', 'referredByCode', 'referralAttributionLocked',
+               'hasCompletedReferralTx', 'fraudFlagged', 'suspended',
+               'preferredLanguage', 'preferredTheme', 'createdAt', 'updatedAt'
+             ]) &&
+             data.uid == userId &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 150 &&
+             data.phone is string && data.phone.size() <= 20 &&
+             data.maskedPhone is string && data.maskedPhone.size() <= 20 &&
+             data.phoneConsentToReferrer is bool &&
+             data.role in ['USER', 'ADMIN', 'SUPER_ADMIN'] &&
+             data.membershipStatus in ['NONE', 'PENDING', 'ACTIVE', 'EXPIRED', 'CANCELLED', 'SUSPENDED'] &&
+             data.membershipExpiryMillis is int && data.membershipExpiryMillis >= 0 &&
+             data.referralCode is string && data.referralCode.size() <= 20 &&
+             data.referredByUid is string && data.referredByUid.size() <= 128 &&
+             data.referredByCode is string && data.referredByCode.size() <= 20 &&
+             data.referralAttributionLocked is bool &&
+             data.hasCompletedReferralTx is bool &&
+             data.fraudFlagged is bool &&
+             data.suspended is bool &&
+             data.preferredLanguage in ['en', 'bn'] &&
+             data.preferredTheme in ['system', 'light', 'dark'] &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdmin(data, adminUid) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+             data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+             data.uid == adminUid &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 150 &&
+             data.role in ['ADMIN', 'SUPER_ADMIN'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidReferralCode(data) {
+      return data.keys().hasAll(['ownerUid', 'ownerName', 'status', 'createdAt']) &&
+             data.keys().hasOnly(['ownerUid', 'ownerName', 'status', 'createdAt']) &&
+             data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128 &&
+             data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100 &&
+             data.status in ['ACTIVE', 'SUSPENDED'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidReferral(data) {
+      return data.keys().hasAll([
+               'referrerUid', 'referredUid', 'referredName', 'maskedPhone', 'consentedPhone',
+               'phoneShared', 'referralCode', 'referralType', 'status',
+               'completedEligibleTxCount', 'totalEligibleAmountPaisa',
+               'totalCommissionGeneratedPaisa', 'fraudReason', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'referrerUid', 'referredUid', 'referredName', 'maskedPhone', 'consentedPhone',
+               'phoneShared', 'referralCode', 'referralType', 'status',
+               'completedEligibleTxCount', 'totalEligibleAmountPaisa',
+               'totalCommissionGeneratedPaisa', 'fraudReason', 'createdAt', 'updatedAt'
+             ]) &&
+             data.referrerUid is string && data.referrerUid.size() >= 1 && data.referrerUid.size() <= 128 &&
+             data.referredUid is string && data.referredUid.size() >= 1 && data.referredUid.size() <= 128 &&
+             data.referrerUid != data.referredUid &&
+             data.referredName is string && data.referredName.size() >= 1 && data.referredName.size() <= 100 &&
+             data.maskedPhone is string && data.maskedPhone.size() <= 20 &&
+             data.consentedPhone is string && data.consentedPhone.size() <= 20 &&
+             data.phoneShared is bool &&
+             data.referralCode is string && data.referralCode.size() >= 4 && data.referralCode.size() <= 20 &&
+             data.referralType in ['CUSTOMER', 'BUSINESS_MEMBER'] &&
+             data.status in ['ACTIVE', 'UNDER_REVIEW', 'SUSPENDED'] &&
+             data.completedEligibleTxCount is int && data.completedEligibleTxCount >= 0 &&
+             data.totalEligibleAmountPaisa is int && data.totalEligibleAmountPaisa >= 0 &&
+             data.totalCommissionGeneratedPaisa is int && data.totalCommissionGeneratedPaisa >= 0 &&
+             data.fraudReason is string && data.fraudReason.size() <= 300 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMembershipPayment(data) {
+      return data.keys().hasAll([
+               'userId', 'userName', 'amountPaisa', 'durationDays', 'paymentMethod',
+               'transactionRef', 'payerAccount', 'status', 'referrerUid',
+               'verifiedByAdminUid', 'rejectionReason', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'userName', 'amountPaisa', 'durationDays', 'paymentMethod',
+               'transactionRef', 'payerAccount', 'status', 'referrerUid',
+               'verifiedByAdminUid', 'rejectionReason', 'createdAt', 'updatedAt'
+             ]) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+             data.amountPaisa is int && data.amountPaisa > 0 && data.amountPaisa <= 100000000 &&
+             data.durationDays is int && data.durationDays >= 0 && data.durationDays <= 3650 &&
+             data.paymentMethod in ['bKash', 'Nagad', 'Rocket', 'Bank Transfer'] &&
+             data.transactionRef is string && data.transactionRef.size() >= 4 && data.transactionRef.size() <= 80 &&
+             data.payerAccount is string && data.payerAccount.size() >= 4 && data.payerAccount.size() <= 60 &&
+             data.status in ['PENDING_VERIFICATION', 'VERIFIED', 'REJECTED'] &&
+             data.referrerUid is string && data.referrerUid.size() <= 128 &&
+             data.verifiedByAdminUid is string && data.verifiedByAdminUid.size() <= 128 &&
+             data.rejectionReason is string && data.rejectionReason.size() <= 300 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+               'customerUid', 'customerName', 'serviceCategory', 'itemTitle',
+               'subtotalPaisa', 'shippingPaisa', 'taxPaisa', 'discountPaisa',
+               'transactionAmountPaisa', 'paymentMethod', 'paymentStatus',
+               'transactionStatus', 'commissionProcessed', 'cashbackProcessed',
+               'referrerUid', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'customerUid', 'customerName', 'serviceCategory', 'itemTitle',
+               'subtotalPaisa', 'shippingPaisa', 'taxPaisa', 'discountPaisa',
+               'transactionAmountPaisa', 'paymentMethod', 'paymentStatus',
+               'transactionStatus', 'commissionProcessed', 'cashbackProcessed',
+               'referrerUid', 'createdAt', 'updatedAt'
+             ]) &&
+             data.customerUid is string && data.customerUid.size() >= 1 && data.customerUid.size() <= 128 &&
+             data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100 &&
+             data.serviceCategory in ['MOBILE_RECHARGE', 'INTERNET_PACK', 'DIGITAL_SERVICE', 'ECOMMERCE', 'RESTAURANT', 'OTHER'] &&
+             data.itemTitle is string && data.itemTitle.size() >= 1 && data.itemTitle.size() <= 120 &&
+             data.subtotalPaisa is int && data.subtotalPaisa > 0 &&
+             data.shippingPaisa is int && data.shippingPaisa >= 0 &&
+             data.taxPaisa is int && data.taxPaisa >= 0 &&
+             data.discountPaisa is int && data.discountPaisa >= 0 &&
+             data.transactionAmountPaisa is int && data.transactionAmountPaisa > 0 &&
+             data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 40 &&
+             data.paymentStatus in ['PENDING', 'PAID', 'FAILED', 'REFUNDED'] &&
+             data.transactionStatus in ['PENDING', 'COMPLETED', 'CANCELLED', 'REFUNDED'] &&
+             data.commissionProcessed is bool &&
+             data.cashbackProcessed is bool &&
+             data.referrerUid is string && data.referrerUid.size() <= 128 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCommission(data) {
+      return data.keys().hasAll([
+               'referrerUid', 'referredUid', 'referredName', 'transactionId', 'referralId',
+               'commissionType', 'serviceCategory', 'eligibleAmountPaisa', 'commissionRateBps',
+               'commissionAmountPaisa', 'status', 'fraudReason', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'referrerUid', 'referredUid', 'referredName', 'transactionId', 'referralId',
+               'commissionType', 'serviceCategory', 'eligibleAmountPaisa', 'commissionRateBps',
+               'commissionAmountPaisa', 'status', 'fraudReason', 'createdAt', 'approvedAt', 'updatedAt'
+             ]) &&
+             data.referrerUid is string && data.referrerUid.size() >= 1 && data.referrerUid.size() <= 128 &&
+             data.referredUid is string && data.referredUid.size() >= 1 && data.referredUid.size() <= 128 &&
+             data.referredName is string && data.referredName.size() >= 1 && data.referredName.size() <= 100 &&
+             data.transactionId is string && data.transactionId.size() >= 1 && data.transactionId.size() <= 128 &&
+             data.referralId is string && data.referralId.size() >= 1 && data.referralId.size() <= 128 &&
+             data.commissionType in ['CUSTOMER_SERVICE', 'BUSINESS_MEMBERSHIP'] &&
+             data.serviceCategory is string && data.serviceCategory.size() <= 40 &&
+             data.eligibleAmountPaisa is int && data.eligibleAmountPaisa >= 0 &&
+             data.commissionRateBps is int && data.commissionRateBps >= 0 && data.commissionRateBps <= 10000 &&
+             data.commissionAmountPaisa is int && data.commissionAmountPaisa >= 0 &&
+             data.status in ['PENDING', 'APPROVED', 'AVAILABLE', 'WITHDRAWN', 'REVERSED', 'REJECTED', 'UNDER_REVIEW'] &&
+             data.fraudReason is string && data.fraudReason.size() <= 300 &&
+             isValidTimestamp(data.createdAt) &&
+             (!('approvedAt' in data) || data.approvedAt == null || isValidTimestamp(data.approvedAt)) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCashback(data) {
+      return data.keys().hasAll([
+               'userId', 'transactionId', 'serviceCategory', 'userTier',
+               'eligibleAmountPaisa', 'cashbackRateBps', 'cashbackAmountPaisa',
+               'status', 'expiresAtMillis', 'createdAt'
+             ]) &&
+             data.keys().hasOnly([
+               'userId', 'transactionId', 'serviceCategory', 'userTier',
+               'eligibleAmountPaisa', 'cashbackRateBps', 'cashbackAmountPaisa',
+               'status', 'expiresAtMillis', 'createdAt'
+             ]) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.transactionId is string && data.transactionId.size() >= 1 && data.transactionId.size() <= 128 &&
+             data.serviceCategory is string && data.serviceCategory.size() <= 40 &&
+             data.userTier in ['CUSTOMER', 'BUSINESS_MEMBER'] &&
+             data.eligibleAmountPaisa is int && data.eligibleAmountPaisa >= 0 &&
+             data.cashbackRateBps is int && data.cashbackRateBps >= 0 && data.cashbackRateBps <= 10000 &&
+             data.cashbackAmountPaisa is int && data.cashbackAmountPaisa >= 0 &&
+             data.status in ['CREDITED', 'USED', 'REVERSED', 'EXPIRED'] &&
+             data.expiresAtMillis is int && data.expiresAtMillis >= 0 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidWallet(data, uid) {
+      return data.keys().hasAll([
+               'uid', 'availableBalancePaisa', 'pendingBalancePaisa', 'reservedWithdrawalPaisa',
+               'totalEarnedPaisa', 'totalWithdrawnPaisa', 'cashbackBalancePaisa',
+               'totalCashbackEarnedPaisa', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'availableBalancePaisa', 'pendingBalancePaisa', 'reservedWithdrawalPaisa',
+               'totalEarnedPaisa', 'totalWithdrawnPaisa', 'cashbackBalancePaisa',
+               'totalCashbackEarnedPaisa', 'updatedAt'
+             ]) &&
+             data.uid == uid &&
+             data.availableBalancePaisa is int && data.availableBalancePaisa >= 0 &&
+             data.pendingBalancePaisa is int && data.pendingBalancePaisa >= 0 &&
+             data.reservedWithdrawalPaisa is int && data.reservedWithdrawalPaisa >= 0 &&
+             data.totalEarnedPaisa is int && data.totalEarnedPaisa >= 0 &&
+             data.totalWithdrawnPaisa is int && data.totalWithdrawnPaisa >= 0 &&
+             data.cashbackBalancePaisa is int && data.cashbackBalancePaisa >= 0 &&
+             data.totalCashbackEarnedPaisa is int && data.totalCashbackEarnedPaisa >= 0 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWalletLedger(data) {
+      return data.keys().hasAll([
+               'uid', 'transactionId', 'commissionId', 'withdrawalId',
+               'entryType', 'walletBucket', 'amountPaisa', 'note', 'actorUid', 'createdAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'transactionId', 'commissionId', 'withdrawalId',
+               'entryType', 'walletBucket', 'amountPaisa', 'note', 'actorUid', 'createdAt'
+             ]) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.transactionId is string && data.transactionId.size() <= 128 &&
+             data.commissionId is string && data.commissionId.size() <= 128 &&
+             data.withdrawalId is string && data.withdrawalId.size() <= 128 &&
+             data.entryType is string && data.entryType.size() >= 3 && data.entryType.size() <= 40 &&
+             data.walletBucket in ['COMMISSION', 'CASHBACK'] &&
+             data.amountPaisa is int &&
+             data.note is string && data.note.size() <= 300 &&
+             data.actorUid is string && data.actorUid.size() >= 1 && data.actorUid.size() <= 128 &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidWithdrawal(data) {
+      return data.keys().hasAll([
+               'uid', 'userName', 'amountPaisa', 'paymentMethod', 'accountNumber',
+               'accountHolderName', 'status', 'adminUid', 'adminNote', 'requestedAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'userName', 'amountPaisa', 'paymentMethod', 'accountNumber',
+               'accountHolderName', 'status', 'adminUid', 'adminNote', 'requestedAt', 'processedAt', 'updatedAt'
+             ]) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+             data.amountPaisa is int && data.amountPaisa > 0 && data.amountPaisa <= 100000000 &&
+             data.paymentMethod in ['bKash', 'Nagad', 'Rocket', 'Bank Transfer'] &&
+             data.accountNumber is string && data.accountNumber.size() >= 5 && data.accountNumber.size() <= 50 &&
+             data.accountHolderName is string && data.accountHolderName.size() <= 100 &&
+             data.status in ['PENDING', 'PROCESSING', 'APPROVED', 'PAID', 'REJECTED'] &&
+             data.adminUid is string && data.adminUid.size() <= 128 &&
+             data.adminNote is string && data.adminNote.size() <= 300 &&
+             isValidTimestamp(data.requestedAt) &&
+             (!('processedAt' in data) || data.processedAt == null || isValidTimestamp(data.processedAt)) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidWalletDeposit(data) {
+      return data.keys().hasAll([
+               'uid', 'userName', 'amountPaisa', 'paymentMethod', 'transactionRef',
+               'payerAccount', 'status', 'adminUid', 'adminNote', 'createdAt', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'uid', 'userName', 'amountPaisa', 'paymentMethod', 'transactionRef',
+               'payerAccount', 'status', 'adminUid', 'adminNote', 'createdAt', 'processedAt', 'updatedAt'
+             ]) &&
+             data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+             data.amountPaisa is int && data.amountPaisa >= 100 && data.amountPaisa <= 100000000 &&
+             data.paymentMethod in ['bKash', 'Nagad', 'Rocket', 'Bank Transfer'] &&
+             data.transactionRef is string && data.transactionRef.size() >= 4 && data.transactionRef.size() <= 80 &&
+             data.payerAccount is string && data.payerAccount.size() >= 5 && data.payerAccount.size() <= 50 &&
+             data.status in ['PENDING_VERIFICATION', 'VERIFIED', 'REJECTED'] &&
+             data.adminUid is string && data.adminUid.size() <= 128 &&
+             data.adminNote is string && data.adminNote.size() <= 300 &&
+             isValidTimestamp(data.createdAt) &&
+             (!('processedAt' in data) || data.processedAt == null || isValidTimestamp(data.processedAt)) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdminSettings(data) {
+      return data.keys().hasAll([
+               'referralEnabled', 'customerReferralEnabled', 'businessReferralEnabled',
+               'membershipPricePaisa', 'membershipDurationDays', 'membershipBenefits',
+               'referralBaseUrl', 'membershipCommissionBps', 'serviceCommissionRatesBps',
+               'customerCashbackRatesBps', 'memberCashbackRatesBps', 'cashbackMinTxPaisa',
+               'cashbackMaxPerTxPaisa', 'cashbackExpiryDays', 'minimumWithdrawalPaisa',
+               'maxWithdrawalPerDayPaisa', 'commissionApprovalHours',
+               'includeShippingInCommission', 'includeTaxInCommission', 'deductDiscountInCommission',
+               'enabledWithdrawalMethods', 'fraudMaxDailyTxPerPair', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'referralEnabled', 'customerReferralEnabled', 'businessReferralEnabled',
+               'membershipPricePaisa', 'membershipDurationDays', 'membershipBenefits',
+               'referralBaseUrl', 'membershipCommissionBps', 'serviceCommissionRatesBps',
+               'customerCashbackRatesBps', 'memberCashbackRatesBps', 'cashbackMinTxPaisa',
+               'cashbackMaxPerTxPaisa', 'cashbackExpiryDays', 'minimumWithdrawalPaisa',
+               'maxWithdrawalPerDayPaisa', 'commissionApprovalHours',
+               'includeShippingInCommission', 'includeTaxInCommission', 'deductDiscountInCommission',
+               'enabledWithdrawalMethods', 'fraudMaxDailyTxPerPair', 'updatedAt'
+             ]) &&
+             data.referralEnabled is bool &&
+             data.customerReferralEnabled is bool &&
+             data.businessReferralEnabled is bool &&
+             data.membershipPricePaisa is int && data.membershipPricePaisa >= 0 &&
+             data.membershipDurationDays is int && data.membershipDurationDays >= 0 &&
+             data.membershipBenefits is list && data.membershipBenefits.size() <= 12 &&
+             data.referralBaseUrl is string && data.referralBaseUrl.size() <= 200 &&
+             data.membershipCommissionBps is int && data.membershipCommissionBps >= 0 && data.membershipCommissionBps <= 10000 &&
+             data.serviceCommissionRatesBps is map &&
+             data.customerCashbackRatesBps is map &&
+             data.memberCashbackRatesBps is map &&
+             data.cashbackMinTxPaisa is int && data.cashbackMinTxPaisa >= 0 &&
+             data.cashbackMaxPerTxPaisa is int && data.cashbackMaxPerTxPaisa >= 0 &&
+             data.cashbackExpiryDays is int && data.cashbackExpiryDays >= 1 &&
+             data.minimumWithdrawalPaisa is int && data.minimumWithdrawalPaisa >= 0 &&
+             data.maxWithdrawalPerDayPaisa is int && data.maxWithdrawalPerDayPaisa >= 0 &&
+             data.commissionApprovalHours is int && data.commissionApprovalHours >= 0 &&
+             data.includeShippingInCommission is bool &&
+             data.includeTaxInCommission is bool &&
+             data.deductDiscountInCommission is bool &&
+             data.enabledWithdrawalMethods is list && data.enabledWithdrawalMethods.size() <= 10 &&
+             data.fraudMaxDailyTxPerPair is int && data.fraudMaxDailyTxPerPair >= 1 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['title', 'body', 'category', 'read', 'createdAt']) &&
+             data.keys().hasOnly(['title', 'body', 'category', 'read', 'createdAt']) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.body is string && data.body.size() >= 1 && data.body.size() <= 400 &&
+             data.category is string && data.category.size() <= 40 &&
+             data.read is bool &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['actorUid', 'actorEmail', 'action', 'targetType', 'targetId', 'reason', 'amountPaisa', 'createdAt']) &&
+             data.keys().hasOnly(['actorUid', 'actorEmail', 'action', 'targetType', 'targetId', 'reason', 'amountPaisa', 'createdAt']) &&
+             data.actorUid == request.auth.uid &&
+             data.actorEmail is string && data.actorEmail.size() <= 150 &&
+             data.action is string && data.action.size() >= 1 && data.action.size() <= 80 &&
+             data.targetType is string && data.targetType.size() >= 1 && data.targetType.size() <= 60 &&
+             data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128 &&
+             data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 300 &&
+             data.amountPaisa is int &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll(['userId', 'userName', 'message', 'senderRole', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'userName', 'message', 'senderRole', 'createdAt']) &&
+             data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+             data.senderRole in ['USER', 'SUPPORT'] &&
+             isValidTimestamp(data.createdAt);
+    }
+
+    function isValidPublicCatalog(data) {
+      return data.keys().hasAll(['accessRules', 'updatedAt']) &&
+             data.keys().hasOnly(['accessRules', 'updatedAt']) &&
+             data.accessRules is map &&
+             data.accessRules.size() <= 80 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBrandConfig(data) {
+      return data.keys().hasAll(['logoUrl', 'brandName', 'tagline', 'updatedAt']) &&
+             data.keys().hasOnly(['logoUrl', 'brandName', 'tagline', 'updatedAt']) &&
+             data.logoUrl is string && data.logoUrl.size() <= 350000 &&
+             data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 60 &&
+             data.tagline is string && data.tagline.size() <= 140 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHeroBanner(data) {
+      return data.keys().hasAll(['title', 'subtitle', 'buttonText', 'imageUrl', 'isVisible', 'updatedAt']) &&
+             data.keys().hasOnly(['title', 'subtitle', 'buttonText', 'imageUrl', 'isVisible', 'updatedAt']) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.subtitle is string && data.subtitle.size() <= 160 &&
+             data.buttonText is string && data.buttonText.size() >= 1 && data.buttonText.size() <= 40 &&
+             data.imageUrl is string && data.imageUrl.size() <= 350000 &&
+             data.isVisible is bool &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCatalogProduct(data, productId) {
+      return data.keys().hasAll([
+               'id', 'title', 'subtitle', 'description', 'shopCategory', 'pricePaisa',
+               'shippingPaisa', 'rating', 'stockCount', 'imageUrls', 'tintHex',
+               'iconKey', 'notePlaceholder', 'active', 'sortOrder', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'id', 'title', 'subtitle', 'description', 'shopCategory', 'pricePaisa',
+               'shippingPaisa', 'rating', 'stockCount', 'imageUrls', 'bannerUrl', 'tintHex',
+               'iconKey', 'notePlaceholder', 'active', 'sortOrder', 'updatedAt'
+             ]) &&
+             data.id == productId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.subtitle is string && data.subtitle.size() <= 140 &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.shopCategory is string && data.shopCategory.size() >= 1 && data.shopCategory.size() <= 40 &&
+             data.pricePaisa is int && data.pricePaisa > 0 && data.pricePaisa <= 100000000 &&
+             data.shippingPaisa is int && data.shippingPaisa >= 0 && data.shippingPaisa <= 10000000 &&
+             data.rating is number && data.rating >= 0 && data.rating <= 5 &&
+             data.stockCount is int && data.stockCount >= 0 && data.stockCount <= 1000000 &&
+             data.imageUrls is list && data.imageUrls.size() <= 6 &&
+             (!('bannerUrl' in data) || (data.bannerUrl is string && data.bannerUrl.size() <= 350000)) &&
+             data.tintHex is string && data.tintHex.size() <= 16 &&
+             data.iconKey is string && data.iconKey.size() <= 40 &&
+             data.notePlaceholder is string && data.notePlaceholder.size() <= 160 &&
+             data.active is bool &&
+             data.sortOrder is int && data.sortOrder >= 0 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCatalogService(data, serviceId) {
+      return data.keys().hasAll([
+               'id', 'title', 'banglaTitle', 'subtitle', 'description', 'serviceCategory',
+               'pricePaisa', 'shippingPaisa', 'imageUrl', 'iconKey', 'tintHex',
+               'notePlaceholder', 'accessLevel', 'popular', 'active', 'sortOrder', 'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'id', 'title', 'banglaTitle', 'subtitle', 'description', 'serviceCategory',
+               'pricePaisa', 'shippingPaisa', 'imageUrl', 'bannerUrl', 'iconKey', 'tintHex',
+               'notePlaceholder', 'accessLevel', 'popular', 'active', 'sortOrder', 'updatedAt'
+             ]) &&
+             data.id == serviceId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.banglaTitle is string && data.banglaTitle.size() >= 1 && data.banglaTitle.size() <= 100 &&
+             data.subtitle is string && data.subtitle.size() <= 140 &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.serviceCategory in ['MOBILE_RECHARGE', 'INTERNET_PACK', 'DIGITAL_SERVICE', 'ECOMMERCE', 'RESTAURANT', 'OTHER'] &&
+             data.pricePaisa is int && data.pricePaisa >= 0 && data.pricePaisa <= 100000000 &&
+             data.shippingPaisa is int && data.shippingPaisa >= 0 && data.shippingPaisa <= 10000000 &&
+             data.imageUrl is string && data.imageUrl.size() <= 350000 &&
+             (!('bannerUrl' in data) || (data.bannerUrl is string && data.bannerUrl.size() <= 350000)) &&
+             data.iconKey is string && data.iconKey.size() <= 40 &&
+             data.tintHex is string && data.tintHex.size() <= 16 &&
+             data.notePlaceholder is string && data.notePlaceholder.size() <= 160 &&
+             data.accessLevel in ['PUBLIC', 'ACCOUNT_REQUIRED'] &&
+             data.popular is bool &&
+             data.active is bool &&
+             data.sortOrder is int && data.sortOrder >= 0 &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- COLLECTION RULES ---
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) &&
+                       isSignedIn() &&
+                       isValidUser(incoming(), userId) && (
+                         isSuperAdmin() || (
+                           isOwner(userId) &&
+                           incoming().role == 'USER' &&
+                           incoming().membershipStatus == 'NONE' &&
+                           incoming().membershipExpiryMillis == 0 &&
+                           incoming().referralCode == '' &&
+                           incoming().hasCompletedReferralTx == false &&
+                           incoming().fraudFlagged == false &&
+                           incoming().suspended == false &&
+                           (
+                             (incoming().referredByUid == '' && incoming().referredByCode == '' && incoming().referralAttributionLocked == false) ||
+                             (incoming().referredByUid != request.auth.uid && incoming().referralAttributionLocked == true && validActiveReferralCode(incoming().referredByCode, incoming().referredByUid))
+                           )
+                         )
+                       );
+
+      allow update: if isValidId(userId) &&
+                       isSignedIn() &&
+                       isValidUser(incoming(), userId) &&
+                       incoming().uid == existing().uid &&
+                       incoming().createdAt == existing().createdAt && (
+                         isSuperAdmin() ||
+                         (isAdmin() && incoming().role == existing().role) ||
+                         (isOwner(userId) && (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'name', 'phone', 'maskedPhone', 'phoneConsentToReferrer',
+                             'preferredLanguage', 'preferredTheme', 'updatedAt'
+                           ]) ||
+                           (
+                             !existing().referralAttributionLocked &&
+                             existing().membershipStatus != 'ACTIVE' &&
+                             !existing().hasCompletedReferralTx &&
+                             incoming().diff(existing()).affectedKeys().hasOnly([
+                               'referredByUid', 'referredByCode', 'referralAttributionLocked', 'updatedAt'
+                             ]) &&
+                             incoming().referralAttributionLocked == true &&
+                             incoming().referredByUid != request.auth.uid &&
+                             validActiveReferralCode(incoming().referredByCode, incoming().referredByUid)
+                           ) ||
+                           (
+                             existing().referralCode == '' &&
+                             !existing().suspended &&
+                             incoming().diff(existing()).affectedKeys().hasOnly(['referralCode', 'updatedAt']) &&
+                             incoming().referralCode is string &&
+                             incoming().referralCode.size() >= 6 &&
+                             incoming().referralCode.size() <= 20 &&
+                             incoming().referralCode.matches('^VYRON[A-Z0-9]+$') &&
+                             existsAfter(/databases/$(database)/documents/referralCodes/$(incoming().referralCode)) &&
+                             getAfter(/databases/$(database)/documents/referralCodes/$(incoming().referralCode)).data.ownerUid == request.auth.uid &&
+                             getAfter(/databases/$(database)/documents/referralCodes/$(incoming().referralCode)).data.status == 'ACTIVE'
+                           )
+                         ))
+                       );
+
+      match /notifications/{notificationId} {
+        allow get: if isValidId(userId) && isValidId(notificationId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(notificationId) && (isOwner(userId) || isAdmin()) && isValidNotification(incoming());
+        allow update: if isValidId(userId) && isValidId(notificationId) && isValidNotification(incoming()) &&
+                         incoming().createdAt == existing().createdAt &&
+                         (isAdmin() || (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['read'])));
+      }
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(adminUid) && isSuperAdmin() && isValidAdmin(incoming(), adminUid);
+      allow delete: if isValidId(adminUid) && isSuperAdmin();
+    }
+
+    match /referralCodes/{code} {
+      allow get: if isSignedIn() && isValidId(code);
+      allow list: if isAdmin();
+      allow create: if isValidId(code) && isValidReferralCode(incoming()) && (
+        isAdmin() || (
+          isSignedIn() &&
+          code.size() >= 6 &&
+          code.size() <= 20 &&
+          code.matches('^VYRON[A-Z0-9]+$') &&
+          incoming().ownerUid == request.auth.uid &&
+          incoming().status == 'ACTIVE' &&
+          !exists(/databases/$(database)/documents/referralCodes/$(code)) &&
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.referralCode == '' &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.suspended == false &&
+          getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.referralCode == code
+        )
+      );
+      allow update: if isValidId(code) && isAdmin() && isValidReferralCode(incoming());
+    }
+
+    match /referrals/{referralId} {
+      allow get: if isValidId(referralId) && (isAdmin() || (isSignedIn() && (existing().referrerUid == request.auth.uid || existing().referredUid == request.auth.uid)));
+      allow list: if isAdmin() || (isSignedIn() && (resource.data.referrerUid == request.auth.uid || resource.data.referredUid == request.auth.uid));
+      allow create: if isValidId(referralId) && isValidReferral(incoming()) && (
+        isAdmin() || (
+          isSignedIn() &&
+          referralId == request.auth.uid &&
+          incoming().referredUid == request.auth.uid &&
+          incoming().referrerUid != request.auth.uid &&
+          incoming().referralType == 'CUSTOMER' &&
+          incoming().status == 'ACTIVE' &&
+          incoming().completedEligibleTxCount == 0 &&
+          incoming().totalEligibleAmountPaisa == 0 &&
+          incoming().totalCommissionGeneratedPaisa == 0 &&
+          incoming().fraudReason == '' &&
+          validActiveReferralCode(incoming().referralCode, incoming().referrerUid)
+        )
+      );
+      allow update: if isValidId(referralId) && isValidReferral(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().referrerUid == existing().referrerUid &&
+                       incoming().referredUid == existing().referredUid && (
+                         isAdmin() || (
+                           isSignedIn() &&
+                           existing().referredUid == request.auth.uid &&
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'referredName', 'maskedPhone', 'consentedPhone', 'phoneShared', 'updatedAt'
+                           ])
+                         )
+                       );
+    }
+
+    match /membershipPayments/{paymentId} {
+      allow get: if isValidId(paymentId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(paymentId) && isSignedIn() && isValidMembershipPayment(incoming()) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'PENDING_VERIFICATION' &&
+                       incoming().verifiedByAdminUid == '' &&
+                       incoming().rejectionReason == '';
+      allow update: if isValidId(paymentId) && isAdmin() && isValidMembershipPayment(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().userId == existing().userId;
+    }
+
+    match /transactions/{transactionId} {
+      allow get: if isValidId(transactionId) && (isAdmin() || (isSignedIn() && existing().customerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.customerUid == request.auth.uid);
+      allow create: if isValidId(transactionId) && isSignedIn() && isValidTransaction(incoming()) &&
+                       incoming().customerUid == request.auth.uid &&
+                       incoming().paymentStatus == 'PENDING' &&
+                       incoming().transactionStatus == 'PENDING' &&
+                       incoming().commissionProcessed == false &&
+                       incoming().cashbackProcessed == false;
+      allow update: if isValidId(transactionId) && isAdmin() && isValidTransaction(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().customerUid == existing().customerUid;
+    }
+
+    match /commissions/{commissionId} {
+      allow get: if isValidId(commissionId) && (isAdmin() || (isSignedIn() && existing().referrerUid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.referrerUid == request.auth.uid);
+      allow create, update: if isValidId(commissionId) && isAdmin() && isValidCommission(incoming());
+    }
+
+    match /cashbacks/{cashbackId} {
+      allow get: if isValidId(cashbackId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create, update: if isValidId(cashbackId) && isAdmin() && isValidCashback(incoming());
+    }
+
+    match /wallets/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isValidWallet(incoming(), userId) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().availableBalancePaisa == 0 &&
+          incoming().pendingBalancePaisa == 0 &&
+          incoming().reservedWithdrawalPaisa == 0 &&
+          incoming().totalEarnedPaisa == 0 &&
+          incoming().totalWithdrawnPaisa == 0 &&
+          incoming().cashbackBalancePaisa == 0 &&
+          incoming().totalCashbackEarnedPaisa == 0
+        )
+      );
+      allow update: if isValidId(userId) && isAdmin() && isValidWallet(incoming(), userId);
+    }
+
+    match /walletLedger/{ledgerId} {
+      allow get: if isValidId(ledgerId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isValidId(ledgerId) && isAdmin() && isValidWalletLedger(incoming());
+      allow update, delete: if false;
+    }
+
+    match /withdrawals/{withdrawalId} {
+      allow get: if isValidId(withdrawalId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isValidId(withdrawalId) && isSignedIn() && isValidWithdrawal(incoming()) &&
+                       incoming().uid == request.auth.uid &&
+                       incoming().status == 'PENDING' &&
+                       incoming().adminUid == '' &&
+                       incoming().adminNote == '' &&
+                       exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.membershipStatus == 'ACTIVE' &&
+                       exists(/databases/$(database)/documents/wallets/$(request.auth.uid)) &&
+                       get(/databases/$(database)/documents/wallets/$(request.auth.uid)).data.availableBalancePaisa >= incoming().amountPaisa &&
+                       (!exists(/databases/$(database)/documents/adminSettings/referral) ||
+                        incoming().amountPaisa >= get(/databases/$(database)/documents/adminSettings/referral).data.minimumWithdrawalPaisa);
+      allow update: if isValidId(withdrawalId) && isAdmin() && isValidWithdrawal(incoming()) &&
+                       incoming().requestedAt == existing().requestedAt &&
+                       incoming().uid == existing().uid;
+    }
+
+    match /walletDeposits/{depositId} {
+      allow get: if isValidId(depositId) && (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isValidId(depositId) && isSignedIn() && isValidWalletDeposit(incoming()) &&
+                       incoming().uid == request.auth.uid &&
+                       incoming().status == 'PENDING_VERIFICATION' &&
+                       incoming().adminUid == '' &&
+                       incoming().adminNote == '';
+      allow update: if isValidId(depositId) && isAdmin() && isValidWalletDeposit(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().uid == existing().uid;
+    }
+
+    match /adminSettings/{settingId} {
+      allow get: if isSignedIn() && isValidId(settingId);
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId) && isSuperAdmin() && isValidAdminSettings(incoming());
+    }
+
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(ticketId) && isSignedIn() && isValidSupportTicket(incoming()) && (
+        (incoming().userId == request.auth.uid && incoming().senderRole == 'USER') || isAdmin()
+      );
+    }
+
+    match /publicCatalog/{catalogId} {
+      allow get: if isValidId(catalogId);
+      allow list: if true;
+      allow create, update: if isValidId(catalogId) && (
+        (catalogId == 'services' && isSuperAdmin() && isValidPublicCatalog(incoming())) ||
+        (catalogId == 'branding' && isAdmin() && isValidBrandConfig(incoming())) ||
+        (catalogId == 'heroBanner' && isAdmin() && isValidHeroBanner(incoming()))
+      );
+    }
+
+    match /catalogProducts/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create, update: if isValidId(productId) && isAdmin() && isValidCatalogProduct(incoming(), productId);
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    match /catalogServices/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create, update: if isValidId(serviceId) && isAdmin() && isValidCatalogService(incoming(), serviceId);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+  }
+}

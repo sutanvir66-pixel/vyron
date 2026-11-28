@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#92400E" android:offset="0" />
+                <item android:color="#D97706" android:offset="0.55" />
+                <item android:color="#FBBF24" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.18" android:fillColor="#FFFFFF" android:pathData="M0,264 L640,264 L640,360 L0,360 Z" />
+    <!-- Express speed lines left -->
+    <path android:fillAlpha="0.55" android:fillColor="#FFFFFF" android:pathData="M62,130 h110 a6,6 0 0 1 0,12 h-110 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillAlpha="0.45" android:fillColor="#FFFFFF" android:pathData="M40,166 h142 a6,6 0 0 1 0,12 h-142 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillAlpha="0.60" android:fillColor="#FEF3C7" android:pathData="M82,202 h92 a6,6 0 0 1 0,12 h-92 a6,6 0 0 1 0,-12 Z" />
+    <!-- Express courier truck right -->
+    <path android:fillColor="#FFFFFF" android:pathData="M276,96 L434,96 C444,96 452,104 452,114 L452,244 L276,244 C266,244 258,236 258,226 L258,114 C258,104 266,96 276,96 Z" />
+    <path android:fillColor="#FEF3C7" android:pathData="M452,134 L510,134 C522,134 530,140 536,152 L556,196 L556,244 L452,244 Z" />
+    <path android:fillColor="#D97706" android:pathData="M466,150 L512,150 L528,186 L466,186 Z" />
+    <path android:fillColor="#F59E0B" android:pathData="M342,96 L372,96 L372,156 L342,156 Z" />
+    <path android:fillColor="#1F2937" android:pathData="M326,250 m-30,0 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0" />
+    <path android:fillColor="#F3F4F6" android:pathData="M326,250 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+    <path android:fillColor="#1F2937" android:pathData="M500,250 m-30,0 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0" />
+    <path android:fillColor="#F3F4F6" android:pathData="M500,250 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+</vector>

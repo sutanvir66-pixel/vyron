@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#0C4A6E" android:offset="0" />
+                <item android:color="#0284C7" android:offset="0.55" />
+                <item android:color="#22D3EE" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.14" android:fillColor="#FFFFFF" android:pathData="M0,260 C150,185 370,300 640,190 L640,360 L0,360 Z" />
+    <!-- Floating UI wireframe cards left -->
+    <path android:fillAlpha="0.30" android:fillColor="#FFFFFF" android:pathData="M62,102 L198,102 a12,12 0 0 1 12,12 v78 a12,12 0 0 1 -12,12 L62,204 a12,12 0 0 1 -12,-12 v-78 a12,12 0 0 1 12,-12 Z" />
+    <path android:fillAlpha="0.55" android:fillColor="#BAE6FD" android:pathData="M78,124 L152,124 a6,6 0 0 1 0,12 L78,136 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillAlpha="0.45" android:fillColor="#FFFFFF" android:pathData="M78,152 L178,152 a6,6 0 0 1 0,12 L78,164 a6,6 0 0 1 0,-12 Z" />
+    <!-- Creative desktop monitor + sparkle right -->
+    <path android:fillColor="#FFFFFF" android:pathData="M312,68 L552,68 C564,68 574,78 574,90 L574,234 C574,246 564,256 552,256 L312,256 C300,256 290,246 290,234 L290,90 C290,78 300,68 312,68 Z" />
+    <path android:fillColor="#E0F2FE" android:pathData="M308,86 L556,86 L556,232 L308,232 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M412,256 L452,256 L464,288 L400,288 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M366,288 L498,288 a6,6 0 0 1 0,12 L366,300 a6,6 0 0 1 0,-12 Z" />
+    <path android:fillColor="#0284C7" android:pathData="M332,110 L442,110 a10,10 0 0 1 10,10 v38 a10,10 0 0 1 -10,10 L332,168 a10,10 0 0 1 -10,-10 v-38 a10,10 0 0 1 10,-10 Z" />
+    <path android:fillColor="#F59E0B" android:pathData="M500,114 L510,144 L540,154 L510,164 L500,194 L490,164 L460,154 L490,144 Z" />
+</vector>

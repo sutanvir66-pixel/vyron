@@ -1,0 +1,55 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <!-- Warm amber & sunset gold gradient -->
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#451A03" android:offset="0" />
+                <item android:color="#B45309" android:offset="0.52" />
+                <item android:color="#FBBF24" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Ambient warm glow rings -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FEF3C7"
+        android:pathData="M442,168 m-148,0 a148,148 0 1,0 296,0 a148,148 0 1,0 -296,0" />
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#FEF3C7"
+        android:pathData="M442,168 m-104,0 a104,104 0 1,0 208,0 a104,104 0 1,0 -208,0" />
+    <!-- Cozy sparkle stars on left -->
+    <path android:fillAlpha="0.65" android:fillColor="#FEF3C7" android:pathData="M110,120 L118,144 L142,152 L118,160 L110,184 L102,160 L78,152 L102,144 Z" />
+    <path android:fillAlpha="0.45" android:fillColor="#FFFFFF" android:pathData="M196,178 L201,193 L216,198 L201,203 L196,218 L191,203 L176,198 L191,193 Z" />
+    <!-- Smart cylindrical lamp glow shade -->
+    <path
+        android:fillColor="#FFFBEB"
+        android:pathData="M402,92 L482,92 C492,92 500,100 500,110 L500,236 L384,236 L384,110 C384,100 392,92 402,92 Z" />
+    <!-- Soft amber inner gradient highlight -->
+    <path
+        android:fillAlpha="0.55"
+        android:fillColor="#FDE68A"
+        android:pathData="M396,154 L488,154 L488,234 L396,234 Z" />
+    <!-- Brushed rose-gold lamp base & touch button -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M384,236 L500,236 L500,268 C500,276 492,282 484,282 L400,282 C392,282 384,276 384,268 Z" />
+    <path
+        android:fillColor="#FEF3C7"
+        android:pathData="M442,259 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <!-- Table horizon line -->
+    <path
+        android:fillAlpha="0.25"
+        android:fillColor="#451A03"
+        android:pathData="M0,282 L640,282 L640,360 L0,360 Z" />
+</vector>

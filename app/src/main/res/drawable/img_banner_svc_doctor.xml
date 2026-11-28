@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#115E59" android:offset="0" />
+                <item android:color="#0D9488" android:offset="0.55" />
+                <item android:color="#2DD4BF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M0,256 C180,192 380,305 640,200 L640,360 L0,360 Z" />
+    <!-- Clinical vital waveform left -->
+    <path android:fillAlpha="0.55" android:fillColor="#FFFFFF" android:pathData="M48,180 L132,180 L152,138 L174,218 L196,158 L214,180 L280,180 L280,190 L209,190 L198,176 L173,240 L150,158 L138,190 L48,190 Z" />
+    <!-- Telemedicine medical kit & cross right -->
+    <path android:fillAlpha="0.15" android:fillColor="#FFFFFF" android:pathData="M438,184 m-130,0 a130,130 0 1,0 260,0 a130,130 0 1,0 -260,0" />
+    <path android:fillColor="#CCFBF1" android:pathData="M398,74 L478,74 C488,74 494,80 494,90 L494,114 L476,114 L476,92 L400,92 L400,114 L382,114 L382,90 C382,80 388,74 398,74 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M324,112 L552,112 C564,112 574,122 574,134 L574,274 C574,286 564,296 552,296 L324,296 C312,296 302,286 302,274 L302,134 C302,122 312,112 324,112 Z" />
+    <path android:fillColor="#0F766E" android:pathData="M420,152 L456,152 L456,256 L420,256 Z" />
+    <path android:fillColor="#0F766E" android:pathData="M386,186 L490,186 L490,222 L386,222 Z" />
+    <path android:fillColor="#F43F5E" android:pathData="M532,146 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M532,146 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>

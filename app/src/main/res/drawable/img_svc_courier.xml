@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Warm amber-orange express courier backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#B45309" android:offset="0" />
+                <item android:color="#FBBF24" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Motion speed streaks left -->
+    <path android:fillAlpha="0.55" android:fillColor="#FFFFFF" android:pathData="M24,84 L58,84 a4,4 0 0 1 0,8 L24,92 Z" />
+    <path android:fillAlpha="0.45" android:fillColor="#FFFFFF" android:pathData="M16,106 L52,106 a4,4 0 0 1 0,8 L16,114 Z" />
+    <!-- Express delivery cargo box + cab -->
+    <path android:fillColor="#FFFFFF" android:pathData="M48,74 L142,74 C148,74 152,78 152,84 L152,158 L48,158 C42,158 38,154 38,148 L38,84 C38,78 42,74 48,74 Z" />
+    <path android:fillColor="#FEF3C7" android:pathData="M152,96 L184,96 C191,96 196,100 199,106 L210,130 L210,158 L152,158 Z" />
+    <path android:fillColor="#D97706" android:pathData="M160,106 L186,106 L195,126 L160,126 Z" />
+    <!-- Parcel tape accent on cargo bay -->
+    <path android:fillColor="#F59E0B" android:pathData="M86,74 L104,74 L104,108 L86,108 Z" />
+    <!-- Wheels -->
+    <path android:fillColor="#1F2937" android:pathData="M78,162 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path android:fillColor="#F3F4F6" android:pathData="M78,162 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+    <path android:fillColor="#1F2937" android:pathData="M178,162 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path android:fillColor="#F3F4F6" android:pathData="M178,162 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+</vector>

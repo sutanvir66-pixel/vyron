@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Mint-emerald utility backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#047857" android:offset="0" />
+                <item android:color="#34D399" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M120,120 m-82,0 a82,82 0 1,0 164,0 a82,82 0 1,0 -164,0" />
+    <!-- Scalloped receipt slip -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M68,46 L172,46 C177,46 180,49 180,54 L180,194 L165,184 L150,194 L135,184 L120,194 L105,184 L90,194 L75,184 L60,194 L60,54 C60,49 63,46 68,46 Z" />
+    <!-- Electricity bolt icon on receipt -->
+    <path android:fillColor="#F59E0B" android:pathData="M104,70 L88,92 L98,92 L94,108 L112,86 L102,86 Z" />
+    <!-- Water drop icon on receipt -->
+    <path android:fillColor="#0EA5E9" android:pathData="M144,72 C144,72 156,87 156,95 C156,102 151,107 144,107 C137,107 132,102 132,95 C132,87 144,72 144,72 Z" />
+    <!-- Clean bill line items -->
+    <path android:fillColor="#A7F3D0" android:pathData="M80,122 L160,122 a4,4 0 0 1 0,8 L80,130 a4,4 0 0 1 0,-8 Z" />
+    <path android:fillColor="#D1FAE5" android:pathData="M80,142 L144,142 a4,4 0 0 1 0,8 L80,150 a4,4 0 0 1 0,-8 Z" />
+    <!-- Verified paid checkmark badge -->
+    <path android:fillColor="#10B981" android:pathData="M156,154 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M147,154 L153,160 L166,147 L169,150 L153,166 L144,157 Z" />
+</vector>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1027029927268",
+    "project_id": "vyron-ce8fc",
+    "storage_bucket": "vyron-ce8fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1027029927268:android:0838225bc297f506f32671",
+        "android_client_info": {
+          "package_name": "com.vyron.web"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCuLuxzH4ryWw8m2jHb2w7oW_oxXFbHVxU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

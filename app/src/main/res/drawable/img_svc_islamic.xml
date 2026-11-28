@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Deep forest emerald & gold Islamic Corner backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#14532D" android:offset="0" />
+                <item android:color="#16A34A" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft lantern halo -->
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M120,104 m-74,0 a74,74 0 1,0 148,0 a74,74 0 1,0 -148,0" />
+    <!-- Golden crescent moon & star -->
+    <path android:fillColor="#FDE047" android:pathData="M168,38 C154,40 144,52 146,66 C148,79 160,89 174,88 C163,84 157,74 157,62 C157,52 161,43 168,38 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M180,50 L183,57 L190,57 L184,61 L186,68 L180,64 L174,68 L176,61 L170,57 L177,57 Z" />
+    <!-- Central mosque dome & base -->
+    <path android:fillColor="#FFFFFF" android:pathData="M120,66 C92,84 82,108 82,126 L158,126 C158,108 148,84 120,66 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M118,52 L122,52 L122,68 L118,68 Z" />
+    <path android:fillColor="#ECFDF5" android:pathData="M62,126 L178,126 L178,190 L62,190 Z" />
+    <!-- Side minarets -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,96 L70,96 L70,190 L54,190 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M170,96 L186,96 L186,190 L170,190 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M62,76 L72,96 L52,96 Z" />
+    <path android:fillColor="#FDE047" android:pathData="M178,76 L188,96 L168,96 Z" />
+    <!-- Arched doorway -->
+    <path android:fillColor="#15803D" android:pathData="M104,190 L104,154 C104,142 136,142 136,154 L136,190 Z" />
+</vector>

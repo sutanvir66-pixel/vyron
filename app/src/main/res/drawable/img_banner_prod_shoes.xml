@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="640dp"
+    android:height="360dp"
+    android:viewportWidth="640"
+    android:viewportHeight="360">
+    <!-- Athletic midnight-indigo gradient -->
+    <path android:pathData="M0,0 L640,0 L640,360 L0,360 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="640"
+                android:endY="360"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#1E1B4B" android:offset="0" />
+                <item android:color="#1E40AF" android:offset="0.52" />
+                <item android:color="#06B6D4" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Track lanes -->
+    <path
+        android:pathData="M0,295 C190,260 400,235 640,175"
+        android:strokeAlpha="0.28"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M0,322 C210,285 420,260 640,205"
+        android:strokeAlpha="0.22"
+        android:strokeColor="#67E8F9"
+        android:strokeWidth="6" />
+    <!-- Dynamic velocity streaks -->
+    <path android:fillAlpha="0.35" android:fillColor="#67E8F9" android:pathData="M62,135 L210,135 L196,151 L48,151 Z" />
+    <path android:fillAlpha="0.50" android:fillColor="#FFFFFF" android:pathData="M90,168 L255,168 L241,184 L76,184 Z" />
+    <path android:fillAlpha="0.30" android:fillColor="#FFFFFF" android:pathData="M72,202 L190,202 L178,216 L60,216 Z" />
+    <!-- Running sneaker profile -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FFFFFF"
+        android:pathData="M430,180 m-126,0 a126,126 0 1,0 252,0 a126,126 0 1,0 -252,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M298,216 C318,176 346,140 374,118 L412,148 C430,136 446,124 462,114 C472,144 494,166 534,174 C554,178 564,190 562,212 L298,216 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M290,218 L566,216 C568,232 556,244 538,244 L310,244 C294,244 286,232 290,218 Z" />
+    <path
+        android:pathData="M358,156 L402,192"
+        android:strokeColor="#1E3A8A"
+        android:strokeLineCap="round"
+        android:strokeWidth="7" />
+    <path
+        android:pathData="M380,142 L424,178"
+        android:strokeColor="#1E3A8A"
+        android:strokeLineCap="round"
+        android:strokeWidth="7" />
+</vector>

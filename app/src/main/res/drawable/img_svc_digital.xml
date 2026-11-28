@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Sky-cyan creative digital workspace backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#0369A1" android:offset="0" />
+                <item android:color="#22D3EE" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillAlpha="0.15" android:fillColor="#FFFFFF" android:pathData="M120,120 m-84,0 a84,84 0 1,0 168,0 a84,84 0 1,0 -168,0" />
+    <!-- Studio monitor bezel & stand -->
+    <path android:fillColor="#FFFFFF" android:pathData="M48,54 L192,54 C200,54 206,60 206,68 L206,154 C206,162 200,168 192,168 L48,168 C40,168 34,162 34,154 L34,68 C34,60 40,54 48,54 Z" />
+    <path android:fillColor="#E0F2FE" android:pathData="M46,66 L194,66 L194,154 L46,154 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M108,168 L132,168 L138,186 L102,186 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M84,186 L156,186 a4,4 0 0 1 0,8 L84,194 a4,4 0 0 1 0,-8 Z" />
+    <!-- Creative layout blocks + sparkle on screen -->
+    <path android:fillColor="#0284C7" android:pathData="M60,80 L124,80 a6,6 0 0 1 6,6 v20 a6,6 0 0 1 -6,6 L60,112 a6,6 0 0 1 -6,-6 v-20 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillColor="#38BDF8" android:pathData="M60,122 L110,122 a5,5 0 0 1 5,5 v8 a5,5 0 0 1 -5,5 L60,140 a5,5 0 0 1 -5,-5 v-8 a5,5 0 0 1 5,-5 Z" />
+    <!-- Creative star / vector diamond -->
+    <path android:fillColor="#F59E0B" android:pathData="M162,80 L169,99 L188,106 L169,113 L162,132 L155,113 L136,106 L155,99 Z" />
+</vector>

@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Rose-magenta recharge backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#AD1457" android:offset="0" />
+                <item android:color="#EC407A" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft signal aura -->
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M120,120 m-82,0 a82,82 0 1,0 164,0 a82,82 0 1,0 -164,0" />
+    <path android:fillAlpha="0.20" android:fillColor="#FFFFFF" android:pathData="M120,120 m-58,0 a58,58 0 1,0 116,0 a58,58 0 1,0 -116,0" />
+    <!-- Sleek smartphone body -->
+    <path android:fillColor="#FFFFFF" android:pathData="M78,44 L162,44 C170,44 176,50 176,58 L176,182 C176,190 170,196 162,196 L78,196 C70,196 64,190 64,182 L64,58 C64,50 70,44 78,44 Z" />
+    <path android:fillColor="#FCE4EC" android:pathData="M74,60 L166,60 L166,174 L74,174 Z" />
+    <!-- Top speaker & home indicator -->
+    <path android:fillColor="#F48FB1" android:pathData="M104,50 L136,50 a2,2 0 0 1 0,4 L104,54 a2,2 0 0 1 0,-4 Z" />
+    <path android:fillColor="#EC407A" android:pathData="M106,183 L134,183 a2.5,2.5 0 0 1 0,5 L106,188 a2.5,2.5 0 0 1 0,-5 Z" />
+    <!-- Central recharge badge with lightning bolt -->
+    <path android:fillColor="#D81B60" android:pathData="M120,117 m-30,0 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0" />
+    <path android:fillColor="#FFD54F" android:pathData="M126,95 L106,120 L118,120 L114,139 L134,114 L122,114 Z" />
+    <!-- Signal arcs top-right -->
+    <path android:fillAlpha="0.55" android:fillColor="#FFFFFF" android:pathData="M174,30 C192,30 206,44 206,62 L198,62 C198,49 187,38 174,38 Z" />
+    <path android:fillAlpha="0.35" android:fillColor="#FFFFFF" android:pathData="M174,18 C199,18 218,37 218,62 L210,62 C210,41 194,26 174,26 Z" />
+</vector>

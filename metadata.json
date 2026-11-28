@@ -1,0 +1,6 @@
+{
+  "name": "VYRON",
+  "description": "VYRON digital business, referral, membership, cashback, wallet, and commission platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

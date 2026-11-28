@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- Vivid cerulean-blue data pack backdrop -->
+    <path android:pathData="M0,0 L240,0 L240,240 L0,240 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="240"
+                android:endY="240"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#1D4ED8" android:offset="0" />
+                <item android:color="#38BDF8" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft mesh glow -->
+    <path android:fillAlpha="0.16" android:fillColor="#FFFFFF" android:pathData="M0,175 C65,135 155,205 240,145 L240,240 L0,240 Z" />
+    <path android:fillAlpha="0.14" android:fillColor="#FFFFFF" android:pathData="M120,120 m-84,0 a84,84 0 1,0 168,0 a84,84 0 1,0 -168,0" />
+    <!-- Three layered Wi-Fi signal waves -->
+    <path android:fillColor="#FFFFFF" android:pathData="M42,96 C85,52 155,52 198,96 L186,108 C149,71 91,71 54,108 Z" />
+    <path android:fillColor="#E0F2FE" android:pathData="M68,122 C97,93 143,93 172,122 L160,134 C138,112 102,112 80,134 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M94,148 C108,134 132,134 146,148 L134,160 C126,152 114,152 106,160 Z" />
+    <!-- Core speed node -->
+    <path android:fillColor="#FDE047" android:pathData="M120,178 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0" />
+    <!-- Up/down data packet arrows -->
+    <path android:fillAlpha="0.75" android:fillColor="#FFFFFF" android:pathData="M48,186 L60,172 L72,186 L64,186 L64,202 L56,202 L56,186 Z" />
+    <path android:fillAlpha="0.75" android:fillColor="#FFFFFF" android:pathData="M168,188 L176,188 L176,172 L184,172 L184,188 L192,188 L180,202 Z" />
+</vector>
